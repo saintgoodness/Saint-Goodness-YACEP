@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founding Cohort Application — Saint Goodness Yoga School</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:      #1B5E6E;
+    --midteal:   #2E8B9A;
+    --sage:      #5A7D6A;
+    --gold:      #C8973A;
+    --gold-lt:   #E8C068;
+    --rust:      #8B3A2A;
+    --cream:     #FDF8F2;
+    --offwhite:  #F4EFE8;
+    --dark:      #1C1C1C;
+    --mid:       #4A4A4A;
+    --muted:     #8A8078;
+    --border:    #D8CFC4;
+    --focus-glow:rgba(44,139,154,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--offwhite);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* ── HEADER BAND ── */
+  .header-band {
+    background: var(--teal);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-band::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(200,151,58,0.12);
+    pointer-events: none;
+  }
+  .header-band::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 10%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(90,125,106,0.15);
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 52px 32px 44px;
+    position: relative;
+    z-index: 1;
+  }
+  .school-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-lt);
+    margin-bottom: 18px;
+  }
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .header-title em {
+    font-style: italic;
+    color: var(--gold-lt);
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+  .header-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── GOLD DIVIDER ── */
+  .gold-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold));
+  }
+
+  /* ── WELCOME STRIP ── */
+  .welcome-strip {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+  }
+  .welcome-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 32px 28px;
+  }
+  .welcome-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--mid);
+  }
+  .welcome-body strong {
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .pilot-list {
+    margin: 16px 0 8px 0;
+    padding-left: 20px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--mid);
+    line-height: 1.9;
+  }
+  .pilot-list li { margin-bottom: 2px; }
+  .privacy-note {
+    margin-top: 18px;
+    padding: 12px 16px;
+    background: rgba(27,94,110,0.07);
+    border-left: 3px solid var(--midteal);
+    font-size: 12.5px;
+    color: var(--teal);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* ── FORM CARD ── */
+  .form-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 44px 0 24px;
+  }
+  .section-num {
+    width: 34px; height: 34px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--teal);
+    letter-spacing: 0.01em;
+  }
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── QUESTION ── */
+  .question {
+    margin-bottom: 28px;
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(12px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .q-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .q-label .req {
+    color: var(--rust);
+    margin-left: 3px;
+    font-weight: 400;
+  }
+  .q-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* Inputs */
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--dark);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--midteal);
+    box-shadow: 0 0 0 3px var(--focus-glow);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.65;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8078' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  /* Radio & Checkbox */
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    transition: border-color 0.15s, background 0.15s;
+    user-select: none;
+  }
+  .opt-item:hover {
+    border-color: var(--midteal);
+    background: rgba(44,139,154,0.04);
+  }
+  .opt-item input[type="radio"],
+  .opt-item input[type="checkbox"] {
+    width: 17px; height: 17px;
+    margin-top: 1px;
+    accent-color: var(--teal);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .opt-item.selected {
+    border-color: var(--teal);
+    background: rgba(27,94,110,0.05);
+  }
+  .opt-label {
+    font-size: 13.5px;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  /* Two-col grid for checkboxes */
+  .options-grid.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 520px) {
+    .options-grid.two-col { grid-template-columns: 1fr; }
+  }
+
+  /* ── AGREEMENT SECTION ── */
+  .agreement-wrap {
+    background: rgba(27,94,110,0.04);
+    border: 1.5px solid rgba(27,94,110,0.18);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+  .agreement-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .agree-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(27,94,110,0.1);
+    cursor: pointer;
+  }
+  .agree-item:last-child { border-bottom: none; }
+  .agree-item input[type="checkbox"] {
+    width: 17px; height: 17px;
+    margin-top: 2px;
+    accent-color: var(--teal);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .agree-text {
+    font-size: 13.5px;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* ── SUBMIT ── */
+  .submit-area {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .submit-btn {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 16px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 18px rgba(27,94,110,0.25);
+  }
+  .submit-btn:hover {
+    background: #164d5b;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(27,94,110,0.32);
+  }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── THANK YOU ── */
+  .thankyou {
+    display: none;
+    max-width: 680px;
+    margin: 60px auto;
+    padding: 0 32px;
+    text-align: center;
+  }
+  .thankyou-icon {
+    width: 64px; height: 64px;
+    background: var(--teal);
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .thankyou-icon svg { width: 30px; height: 30px; }
+  .thankyou h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+  .thankyou p {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto 12px;
+  }
+  .thankyou .sig {
+    margin-top: 32px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  /* ── VALIDATION ── */
+  .error {
+    font-size: 12px;
+    color: var(--rust);
+    margin-top: 5px;
+    display: none;
+  }
+  .question.has-error input,
+  .question.has-error textarea,
+  .question.has-error select {
+    border-color: var(--rust);
+  }
+  .question.has-error .error { display: block; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 32px 0;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--midteal));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header-band">
+  <div class="header-inner">
+    <div class="school-label">Saint Goodness Yoga School · Dallas, Texas</div>
+    <h1 class="header-title">
+      Founding Cohort Application<br>
+      <em>Trauma-Informed & Cultural Community Care</em>
+    </h1>
+    <p class="header-sub">A Neuroscience and 8-Limbed Yoga Approach · 30-Hour YACEP · Live Virtual</p>
+    <div class="header-tags">
+      <span class="tag">No-Cost Pilot</span>
+      <span class="tag">Yoga Alliance YACEP</span>
+      <span class="tag">Black Woman–Owned School</span>
+      <span class="tag">Live Virtual Cohort</span>
+    </div>
+  </div>
+</div>
+<div class="gold-bar"></div>
+
+<!-- WELCOME -->
+<div class="welcome-strip">
+  <div class="welcome-inner">
+    <p class="welcome-body">
+      Welcome. I'm <strong>Dawn Chè Matthew</strong>, founder of Saint Goodness Yoga School — a BIPOC-centered yoga education institution built on the belief that the people doing the most important community care work deserve training that sees them fully.<br><br>
+      This is our <strong>founding pilot cohort</strong> — no cost, in exchange for your honest feedback, a testimonial, and referring a few colleagues who'd benefit. Your experience will directly shape what this training becomes.
+    </p>
+    <ul class="pilot-list">
+      <li>Full access to all 10 live virtual sessions (30 YACEP hours)</li>
+      <li>Student Workbook and all course materials</li>
+      <li>Certificate of Completion from Saint Goodness Yoga School</li>
+      <li>Founding Alumni recognition</li>
+    </ul>
+    <div class="privacy-note">
+      🔒 You will not be spammed. Your information is only used for this program and directly related Saint Goodness offerings. Never sold or shared.
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-label">Application progress</div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrap" id="formWrap">
+<form id="pilotForm" novalidate>
+
+  <!-- SECTION 1: ABOUT YOU -->
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">About You</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="question" id="q-name">
+    <label class="q-label" for="fullName">Full Name <span class="req">*</span></label>
+    <input type="text" id="fullName" name="fullName" placeholder="Your name" autocomplete="name">
+    <div class="error">Please enter your name.</div>
+  </div>
+
+  <div class="question" id="q-email">
+    <label class="q-label" for="email">Email Address <span class="req">*</span></label>
+    <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email">
+    <div class="error">Please enter a valid email address.</div>
+  </div>
+
+  <div class="question" id="q-location">
+    <label class="q-label" for="location">City & State / Country <span class="req">*</span></label>
+    <input type="text" id="location" name="location" placeholder="e.g. Dallas, TX or London, UK">
+    <div class="error">Please enter your location.</div>
+  </div>
+
+  <div class="question">
+    <label class="q-label" for="pronouns">Pronouns <span style="color:var(--muted);font-weight:300;font-size:12px">(optional)</span></label>
+    <input type="text" id="pronouns" name="pronouns" placeholder="e.g. she/her, they/them">
+  </div>
+
+  <!-- SECTION 2: YOUR BACKGROUND -->
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">Your Background</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="question" id="q-role">
+    <label class="q-label">Which best describes your current role? <span class="req">*</span></label>
+    <div class="options-grid" id="roleOptions">
+      <label class="opt-item">
+        <input type="radio" name="role" value="yoga-teacher-active">
+        <span class="opt-label">Yoga teacher — actively teaching</span>
+      </label>
+      <label class="opt-item">
+        <input type="radio" name="role" value="yoga-certified-not-teaching">
+        <span class="opt-label">Yoga certified but not currently teaching</span>
+      </label>
+      <label class="opt-item">
+        <input type="radio" name="role" value="therapist-counselor">
+        <span class="opt-label">Therapist / Counselor / Social worker</span>
+      </label>
+      <label class="opt-item">
+        <input type="radio" name="role" value="healthcare">
+        <span class="opt-label">Healthcare / Nursing / Medicine</span>
+      </label>
+      <label class="opt-item">
+        <input type="radio" name="role" value="educator">
+        <span class="opt-label">Educator / School counselor</span>
+      </label>
+      <label class="opt-item">
+        <input type="radio" name="role" value="doula-birthworker">
+        <span class="opt-label">Doula / Birth worker / Midwife</span>
+      </label>
+      <label class="opt-item">
+        <input type="radio" name="role" value="community-health">
+        <span class="opt-label">Community health / Nonprofit / Advocacy</span>
+      </label>
+      <label class="opt-item">
+        <input type="radio" name="role" value="other">
+        <span class="opt-label">Other wellness or community role</span>
+      </label>
+    </div>
+    <div class="error">Please select one option.</div>
+  </div>
+
+  <div class="question" id="q-trauma">
+    <label class="q-label">Do you currently work with communities impacted by trauma? <span class="req">*</span></label>
+    <div class="options-grid" id="traumaOptions">
+      <label class="opt-item">
+        <input type="radio" name="traumaWork" value="yes-central">
+        <span class="opt-label">Yes — central to my work</span>
+      </label>
+      <label class="opt-item">
+        <input type="radio" name="traumaWork" value="yes-sometimes">
+        <span class="opt-label">Yes — sometimes</span>
+      </label>
+      <label class="opt-item">
+        <input type="radio" name="traumaWork" value="unsure">
+        <span class="opt-label">Unsure — possibly without recognizing it</span>
+      </label>
+      <label class="opt-item">
+        <input type="radio" name="traumaWork" value="no">
+        <span class="opt-label">Not currently</span>
+      </label>
+    </div>
+    <div class="error">Please select one option.</div>
+  </div>
+
+  <!-- SECTION 3: YOUR WHY -->
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">Your Why</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="question" id="q-why">
+    <label class="q-label" for="whyApply">Why does this training appeal to you? What brought you here? <span class="req">*</span></label>
+    <textarea id="whyApply" name="whyApply" placeholder="Take your time. There are no wrong answers."></textarea>
+    <div class="error">Please share a few words about why you're here.</div>
+  </div>
+
+  <div class="question">
+    <label class="q-label" for="hopeTo">What do you hope to do differently after completing this training?</label>
+    <p class="q-hint">Optional — but your answer helps us shape the curriculum.</p>
+    <textarea id="hopeTo" name="hopeTo" placeholder="In your practice, with your communities, in how you show up..."></textarea>
+  </div>
+
+  <!-- SECTION 4: LOGISTICS -->
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">Scheduling</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="question" id="q-timezone">
+    <label class="q-label" for="timezone">Your Time Zone <span class="req">*</span></label>
+    <select id="timezone" name="timezone">
+      <option value="" disabled selected>Select your time zone</option>
+      <option>Eastern Time (ET)</option>
+      <option>Central Time (CT)</option>
+      <option>Mountain Time (MT)</option>
+      <option>Pacific Time (PT)</option>
+      <option>Alaska Time (AKT)</option>
+      <option>Hawaii Time (HT)</option>
+      <option>Atlantic / Caribbean</option>
+      <option>UK / GMT</option>
+      <option>Central European Time (CET)</option>
+      <option>Other</option>
+    </select>
+    <div class="error">Please select your time zone.</div>
+  </div>
+
+  <div class="question" id="q-days">
+    <label class="q-label">Which days work best for live sessions? (Select all that apply) <span class="req">*</span></label>
+    <div class="options-grid two-col" id="daysOptions">
+      <label class="opt-item">
+        <input type="checkbox" name="days" value="tue-eve">
+        <span class="opt-label">Tuesday evenings</span>
+      </label>
+      <label class="opt-item">
+        <input type="checkbox" name="days" value="wed-eve">
+        <span class="opt-label">Wednesday evenings</span>
+      </label>
+      <label class="opt-item">
+        <input type="checkbox" name="days" value="thu-eve">
+        <span class="opt-label">Thursday evenings</span>
+      </label>
+      <label class="opt-item">
+        <input type="checkbox" name="days" value="sat-morn">
+        <span class="opt-label">Saturday mornings</span>
+      </label>
+      <label class="opt-item">
+        <input type="checkbox" name="days" value="sat-aft">
+        <span class="opt-label">Saturday afternoons</span>
+      </label>
+      <label class="opt-item">
+        <input type="checkbox" name="days" value="sun-morn">
+        <span class="opt-label">Sunday mornings</span>
+      </label>
+    </div>
+    <div class="error">Please select at least one day.</div>
+  </div>
+
+  <!-- SECTION 5: AGREEMENT -->
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">Our Agreement</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="agreement-wrap" id="q-agree">
+    <div class="agreement-title">As a founding cohort member, I agree to:</div>
+    <label class="agree-item">
+      <input type="checkbox" name="agree" value="feedback">
+      <span class="agree-text">Provide honest feedback during and after the program to help shape future cohorts</span>
+    </label>
+    <label class="agree-item">
+      <input type="checkbox" name="agree" value="testimonial">
+      <span class="agree-text">Submit a written testimonial within 30 days of completing the training</span>
+    </label>
+    <label class="agree-item">
+      <input type="checkbox" name="agree" value="reviews">
+      <span class="agree-text">Leave a review on Yoga Alliance and Google after completion</span>
+    </label>
+    <label class="agree-item">
+      <input type="checkbox" name="agree" value="referrals">
+      <span class="agree-text">Refer at least 3 colleagues or community members who may benefit</span>
+    </label>
+    <label class="agree-item">
+      <input type="checkbox" name="agree" value="comms">
+      <span class="agree-text">I understand communication from Saint Goodness will only relate to this program and directly related offerings — never spam</span>
+    </label>
+    <div class="error" style="margin-top:8px">Please check all agreement items to continue.</div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-area">
+    <button type="submit" class="submit-btn">Submit My Application</button>
+    <p class="submit-note">
+      Submitting this form is not enrollment — it opens a conversation.<br>
+      You'll hear back personally from Dawn Chè Matthew within 3–5 business days.
+    </p>
+  </div>
+
+</form>
+</div>
+
+<!-- THANK YOU STATE -->
+<div class="thankyou" id="thankYou">
+  <div class="thankyou-icon">
+    <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 15l7 7L25 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <h2>Your application has been received.</h2>
+  <p>Thank you for supporting a Black woman–owned school of wellness. You've taken a real step — for yourself and for the communities you serve.</p>
+  <p>You'll receive a confirmation email shortly and a personal message from Dawn within <strong>3–5 business days</strong>.</p>
+  <p class="sig">With deep gratitude,<br>Dawn Chè Matthew<br>Founder, Saint Goodness Yoga School</p>
+</div>
+
+<script>
+  // ── Progress tracking ──────────────────────────────────────────────
+  const requiredFields = [
+    () => document.getElementById('fullName').value.trim(),
+    () => document.getElementById('email').value.trim(),
+    () => document.getElementById('location').value.trim(),
+    () => document.querySelector('input[name="role"]:checked'),
+    () => document.querySelector('input[name="traumaWork"]:checked'),
+    () => document.getElementById('whyApply').value.trim(),
+    () => document.getElementById('timezone').value,
+    () => document.querySelectorAll('input[name="days"]:checked').length > 0,
+    () => document.querySelectorAll('input[name="agree"]:checked').length === 5,
+  ];
+
+  function updateProgress() {
+    const filled = requiredFields.filter(fn => !!fn()).length;
+    const pct = Math.round((filled / requiredFields.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  document.getElementById('pilotForm').addEventListener('input', updateProgress);
+  document.getElementById('pilotForm').addEventListener('change', updateProgress);
+
+  // ── Radio / checkbox visual selected state ──────────────────────────
+  document.querySelectorAll('.opt-item').forEach(item => {
+    const inp = item.querySelector('input');
+    inp.addEventListener('change', () => {
+      if (inp.type === 'radio') {
+        // Deselect siblings
+        document.querySelectorAll(`input[name="${inp.name}"]`).forEach(r => {
+          r.closest('.opt-item').classList.remove('selected');
+        });
+      }
+      item.classList.toggle('selected', inp.checked);
+    });
+  });
+
+  // ── Validation ──────────────────────────────────────────────────────
+  function validateForm() {
+    let valid = true;
+
+    // Name
+    const name = document.getElementById('fullName');
+    const qName = document.getElementById('q-name');
+    if (!name.value.trim()) { qName.classList.add('has-error'); valid = false; }
+    else qName.classList.remove('has-error');
+
+    // Email
+    const email = document.getElementById('email');
+    const qEmail = document.getElementById('q-email');
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    if (!emailOk) { qEmail.classList.add('has-error'); valid = false; }
+    else qEmail.classList.remove('has-error');
+
+    // Location
+    const loc = document.getElementById('location');
+    const qLoc = document.getElementById('q-location');
+    if (!loc.value.trim()) { qLoc.classList.add('has-error'); valid = false; }
+    else qLoc.classList.remove('has-error');
+
+    // Role
+    const qRole = document.getElementById('q-role');
+    if (!document.querySelector('input[name="role"]:checked')) { qRole.classList.add('has-error'); valid = false; }
+    else qRole.classList.remove('has-error');
+
+    // Trauma work
+    const qTrauma = document.getElementById('q-trauma');
+    if (!document.querySelector('input[name="traumaWork"]:checked')) { qTrauma.classList.add('has-error'); valid = false; }
+    else qTrauma.classList.remove('has-error');
+
+    // Why
+    const why = document.getElementById('whyApply');
+    const qWhy = document.getElementById('q-why');
+    if (!why.value.trim()) { qWhy.classList.add('has-error'); valid = false; }
+    else qWhy.classList.remove('has-error');
+
+    // Timezone
+    const tz = document.getElementById('timezone');
+    const qTz = document.getElementById('q-timezone');
+    if (!tz.value) { qTz.classList.add('has-error'); valid = false; }
+    else qTz.classList.remove('has-error');
+
+    // Days
+    const qDays = document.getElementById('q-days');
+    if (!document.querySelectorAll('input[name="days"]:checked').length) { qDays.classList.add('has-error'); valid = false; }
+    else qDays.classList.remove('has-error');
+
+    // Agreement — all 5 checked
+    const qAgree = document.getElementById('q-agree');
+    const agreeChecked = document.querySelectorAll('input[name="agree"]:checked').length;
+    if (agreeChecked < 5) { qAgree.querySelector('.error').style.display = 'block'; valid = false; }
+    else qAgree.querySelector('.error').style.display = 'none';
+
+    return valid;
+  }
+
+  // ── Submit ──────────────────────────────────────────────────────────
+  document.getElementById('pilotForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateForm()) {
+      // Scroll to first error
+      const firstErr = document.querySelector('.has-error, #q-agree .error[style*="block"]');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    // Success state
+    document.getElementById('formWrap').style.display = 'none';
+    document.querySelector('.welcome-strip').style.display = 'none';
+    document.querySelector('.progress-wrap').style.display = 'none';
+    document.getElementById('thankYou').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
